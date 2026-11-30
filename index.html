@@ -137,10 +137,10 @@
       position: relative;
       isolation: isolate;
       overflow: hidden;
-      min-height: 100vh;
+      min-height: auto;
       display: grid;
-      align-items: center;
-      padding: 140px 0 90px;
+      align-items: start;
+      padding: 120px 0 52px;
     }
     .hero::before {
       content: "";
@@ -198,7 +198,7 @@
     .marquee {
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
-      padding: 18px 0;
+      padding: 14px 0;
       background: linear-gradient(90deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0.008));
     }
     .marquee-inner {
@@ -213,8 +213,10 @@
 
     /* Общие секции */
     .section { position: relative; padding: 100px 0; }
+    #space { padding-top: 64px; }
     .section + .section { border-top: 1px solid var(--line); }
     .section-head { max-width: 780px; margin-bottom: 42px; }
+    #space .section-head { margin-bottom: 28px; }
     .section-head::after {
       content: "";
       display: block;
@@ -383,6 +385,43 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
 
+    /* Галерея */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .photo-item {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      aspect-ratio: 3 / 4;
+    }
+    .photo-item img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.88) contrast(1.05);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .photo-item:hover img {
+      filter: brightness(1) contrast(1);
+      transform: scale(1.03);
+    }
+    .photo-caption {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .photo-caption a {
+      color: var(--mono);
+      text-decoration: underline;
+      text-decoration-color: var(--mono-dim);
+      text-underline-offset: 3px;
+    }
+
     /* Контакты */
     .contacts-grid {
       display: grid;
@@ -479,21 +518,22 @@
       }
       .section { padding: 80px 0; }
       .zone-grid, .moments-grid { grid-template-columns: repeat(2, 1fr); }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
       .contacts-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 640px) {
       html { scroll-padding-top: 140px; }
       .container { width: min(1200px, calc(100% - 32px)); }
-      .hero { min-height: auto; padding: 124px 0 72px; }
+      .hero { min-height: auto; padding: 100px 0 40px; }
       .hero h1 { font-size: clamp(32px, 10vw, 48px); }
       .hero-subtitle { font-size: 16px; }
-      .hero-actions .btn-reserve,
-      .hero-actions .btn-scroll { flex: 1 1 auto; }
+      .hero-actions .btn-reserve { flex: 1 1 auto; }
       .nav { flex-wrap: wrap; gap: 10px 16px; }
       .nav a { font-size: 11px; }
       .section { padding: 64px 0; }
       .zone-grid, .moments-grid { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
       .marquee-inner { font-size: 11px; letter-spacing: 0.16em; }
       .map-frame { height: 260px; }
       .mobile-call {
@@ -534,26 +574,24 @@
 <body>
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="FACE. — наверх">FACE.</a>
+      <a class="logo" href="#hero" aria-label="FACE. — к началу">FACE.</a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#space">Пространство</a>
         <a href="#atmosphere">Атмосфера</a>
         <a href="#moments">Моменты</a>
+        <a href="#gallery">Фото</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <a class="btn-reserve" href="tel:+79205759996">Резерв</a>
+      <a class="btn-reserve" href="tel:+79205759996">Забронировать</a>
     </div>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="container hero-inner" data-reveal>
         <h1 id="hero-title">Три измерения отдыха</h1>
         <p class="hero-subtitle">Лаунж, авторский бар и игровая зона с PS5 — в одном пространстве FACE. в Старом Осколе.</p>
-        <div class="hero-actions">
-          <a class="btn-reserve" href="tel:+79205759996">Забронировать</a>
-          <a class="btn-scroll" href="#space">Листать дальше</a>
-        </div>
+
       </div>
     </section>
 
@@ -611,6 +649,28 @@
       </div>
     </section>
 
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Галерея</p>
+          <h2 id="gallery-title">Внутри FACE.</h2>
+        </div>
+        <div class="photo-grid">
+          <div class="photo-item" data-reveal><img src="photos/photo-01.jpg" alt="Интерьер FACE. — фото 1" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-02.jpg" alt="Интерьер FACE. — фото 2" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-03.jpg" alt="Интерьер FACE. — фото 3" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-04.jpg" alt="Интерьер FACE. — фото 4" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-05.jpg" alt="Интерьер FACE. — фото 5" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-06.jpg" alt="Интерьер FACE. — фото 6" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-07.jpg" alt="Интерьер FACE. — фото 7" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-08.jpg" alt="Интерьер FACE. — фото 8" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-09.jpg" alt="Интерьер FACE. — фото 9" loading="lazy" decoding="async"></div>
+          <div class="photo-item" data-reveal><img src="photos/photo-10.jpg" alt="Интерьер FACE. — фото 10" loading="lazy" decoding="async"></div>
+        </div>
+        <p class="photo-caption" data-reveal>Фото со <a href="https://yandex.ru/maps/org/fase_launzh/2658158567/gallery/" target="_blank" rel="noopener noreferrer">страницы организации в Яндекс.Картах</a>.</p>
+      </div>
+    </section>
+
     <section class="section" id="contacts" aria-labelledby="contacts-title">
       <div class="container">
         <div class="section-head" data-reveal>
@@ -620,7 +680,7 @@
         <div class="contacts-grid" data-reveal>
           <div class="contact-list">
             <div>
-              <p class="contact-label">Телефон для резерва</p>
+              <p class="contact-label">Телефон для бронирования</p>
               <a class="contact-value" href="tel:+79205759996">+7 (920) 575 99 96</a>
             </div>
             <div>
